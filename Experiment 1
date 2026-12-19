@@ -1,0 +1,110 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOAAH2XU4NQqGIYLsSeelRa",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Das-cell/Machine-Learning-Experiments_33/blob/main/Experiment%201\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "DwH9ho-Py9u6"
+      },
+      "outputs": [],
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "marks = np.array([65, 78, 89, 92, 56, 74, 81, 69, 95, 88])\n",
+        "\n",
+        "print(\"Marks:\", marks)\n",
+        "print(\"Mean:\", np.mean(marks))\n",
+        "print(\"Median:\", np.median(marks))\n",
+        "print(\"Standard Deviation:\", np.std(marks))\n",
+        "print(\"Maximum:\", np.max(marks))\n",
+        "print(\"Minimum:\", np.min(marks))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "data = {\n",
+        "    \"Student Name\": [\"Amit\", \"Riya\", \"Sourav\", \"Neha\", \"Rahul\"],\n",
+        "    \"Roll Number\": [101, 102, 103, 104, 105],\n",
+        "    \"Marks\": [72, 85, 68, 91, 77],\n",
+        "    \"Attendance\": [88, 92, 76, 95, 81]\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(data)\n",
+        "\n",
+        "print(\"--- Complete DataFrame ---\")\n",
+        "print(df)\n",
+        "\n",
+        "print(\"\\n--- Students Scoring Above 80 ---\")\n",
+        "print(df[df[\"Marks\"] > 80])"
+      ],
+      "metadata": {
+        "id": "MUdkk_WQzRT9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "data = {\n",
+        "    \"Student Name\": [\"Amit\", \"Riya\", \"Sourav\", \"Neha\", \"Rahul\"],\n",
+        "    \"Marks\": [72, 85, 68, 91, 55]\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(data)\n",
+        "\n",
+        "def calculate_grade(marks):\n",
+        "    if marks >= 90:\n",
+        "        return \"A\"\n",
+        "    elif marks >= 80:\n",
+        "        return \"B\"\n",
+        "    elif marks >= 70:\n",
+        "        return \"C\"\n",
+        "    elif marks >= 60:\n",
+        "        return \"D\"\n",
+        "    else:\n",
+        "        return \"F\"\n",
+        "\n",
+        "df[\"Grade\"] = df[\"Marks\"].apply(calculate_grade)\n",
+        "\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "id": "Lj8YLKUHzVrl"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
