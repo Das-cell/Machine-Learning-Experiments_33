@@ -1,0 +1,37 @@
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# create non-linear dataset
+x, y = make_moons(n_samples=300, noise=0.25, random_state=42)
+
+# split dataset
+x_train, x_test, y_train, y_test = train_test_split(
+    x, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# feature scaling
+scaler = StandardScaler()
+x_train = scaler.fit_transform(x_train)
+x_test = scaler.transform(x_test)
+
+# create svm models
+models = {
+    "Linear SVM": SVC(kernel="linear"),
+    "RBF SVM": SVC(kernel="rbf")
+}
+
+# train and compare
+print("SVM accuracy comparison")
+
+for name, model in models.items():
+    model.fit(x_train, y_train)
+
+    y_pred = model.predict(x_test)
+
+    accuracy = accuracy_score(y_test, y_pred)
+
+    print(name, ":", round(accuracy, 4))
